@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Between Acts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-index"></body>
+ 
+  <header class="top-header">
+    <div class="logo">between acts</div>
+    <div class="language">language 🌍</div>
+  </header>
+
+  <nav class="menu">
+    <a href="index.html" class="active">info</a>
+    <a href="announcements.html">announcements</a>
+    <a href="space.html">your space</a>
+  </nav>
+
+  <main class="container main-wrapper">
+
+    <div class="left-content">
+      <section class="content-block">
+        <img src="c:\Users\Admin\Downloads\Baroque Theatre.jpg" alt="театр">
+        <a href="history.html" class="btn">History of the theater</a>
+      </section>
+
+      <section class="content-block">
+        <img src="c:\Users\Admin\Downloads\image.png" alt="курси">
+        <a href="courses.html" class="btn">Courses</a>
+      </section>
+    </div>
+
+    <aside class="main-sidebar-right text-banner">
+      <div class="main-slide text-slide active-slide">
+        <p class="quote">"Весь світ — театр, а люди в ньому — актори."</p>
+        <span class="author">— Вільям Шекспір</span>
+      </div>
+      <div class="main-slide text-slide">
+        <p class="quote">"Театр — це дзеркало, в якому ми бачимо свої найкращі та найчірші сторони."</p>
+        <span class="author">— Театральна мудрість</span>
+      </div>
+      <div class="main-slide text-slide">
+        <p class="quote">"Актор — це мандрівник, який щовечора відкриває нові світи на сцені."</p>
+        <span class="author">— Творчий щоденник</span>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    let slides = document.querySelectorAll('.text-slide');
+    let currentSlide = 0;
+
+    function nextSlide() {
+     
+      slides[currentSlide].classList.remove('active-slide');
+      
+      
+      currentSlide = (currentSlide + 1) % slides.length;
+      
+      
+      slides[currentSlide].classList.add('active-slide');
+    }
+
+    setInterval(nextSlide, 4000);
+  </script>
+
+</body>
+</html>

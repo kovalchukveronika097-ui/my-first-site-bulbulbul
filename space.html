@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youe space</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .space-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 30px;
+        }
+        .space-card {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .space-card h2 {
+            color: #b30000;
+            margin-bottom: 15px;
+        }
+        .space-card textarea {
+            width: 100%;
+            height: 150px;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            resize: none;
+            margin-bottom: 15px;
+        }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #444;
+        }
+        .todo-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #b30000;
+        }
+    
+        .fav-course {
+            border-left: 5px solid #b30000;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .fav-course h3 {
+            color: #b30000;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        .fav-course p {
+            color: #444;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        .fav-details {
+            font-size: 14px;
+            color: #777;
+            background: #eee;
+            padding: 4px 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .no-favorites {
+            color: #888;
+            font-style: italic;
+            font-size: 16px;
+        }
+        body {
+    color: #b30000;
+}
+    </style>
+</head>
+<body class="page-space"></body>
+
+    <header class="top-header">
+        <div class="logo">between acts</div>
+        <div class="language">language 🌍</div>
+    </header>
+
+    <nav class="menu">
+        <a href="index.html">info</a>
+        <a href="announcements.html">announcements</a>
+        <a href="space.html" class="active">your space</a>
+    </nav>
+
+    <div class="space-container">
+        <div class="history-title">
+            <h1>Твій простір
+            </h1>
+            <p>Твій особистий творчий куточок для думок, планів та натхнення.</p>
+        </div>
+
+        <div class="space-card">
+            <h2>Вподобані курси</h2>
+            <div id="favorites-container">
+                </div>
+        </div>
+
+        <div class="space-card">
+            <h2>Мій театральний щоденник</h2>
+            <textarea id="theater-notes" placeholder="Запиши сюди свої враження від вистави, улюблені цитати або творчі ідеї..."></textarea>
+            <button onclick="saveNotes()" class="back-btn" style="border: none; cursor: pointer; font-size: 16px; padding: 10px 20px;">Зберегти нотатки</button>
+        </div>
+
+        <div class="space-card">
+            <h2>Театральний чек-ліст</h2>
+            <div class="todo-item">
+                <input type="checkbox" id="task1">
+                <label for="task1">Прочитати про історію античного театру</label>
+            </div>
+            <div class="todo-item">
+                <input type="checkbox" id="task2">
+                <label for="task2">Подивитися сучасну театральну постановку (вживу або онлайн)</label>
+            </div>
+            <div class="todo-item">
+                <input type="checkbox" id="task3">
+                <label for="task3">Вивчити невеликий монолог для тренування пам'яті</label>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-btn">← Back</a>
+    </div>
+
+    <script>
+        document.getElementById('theater-notes').value = localStorage.getItem('userNotes') || '';
+        function saveNotes() {
+            const notesText = document.getElementById('theater-notes').value;
+            localStorage.setItem('userNotes', notesText);
+            alert('Нотатки збережено!');
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const container = document.getElementById('favorites-container');
+            const favoriteCourses = JSON.parse(localStorage.getItem('favoriteCourses')) || [];
+
+            if (favoriteCourses.length === 0) {
+                container.innerHTML = '<p class="no-favorites">Ви ще не додали жодного курсу до улюблених. Натисніть ❤ на сторінці курсів!</p>';
+            } else {
+                let html = '';
+                favoriteCourses.forEach(course => {
+                    html += `
+                        <div class="fav-course">
+                            <h3>${course.city}</h3>
+                            <p>${course.title}</p>
+                            <span class="fav-details">${course.details}</span>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+        });
+    </script>
+
+</body>
+</html>

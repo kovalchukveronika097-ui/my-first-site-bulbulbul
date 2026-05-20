@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-courses"></body>
+
+    <header class="top-header">
+        <div class="logo">between acts</div>
+        <div class="language">language 🌍</div>
+    </header>
+
+    <nav class="menu">
+        <a href="index.html">info</a>
+        <a href="announcements.html">announcements</a>
+        <a href="space.html">your space</a>
+    </nav>
+
+    <section class="courses-page">
+
+        <div class="courses-title">
+            <h1>Курси</h1>
+            <p>Знайдіть свій ідеальний інтенсив або майстер-клас у найближчі вихідні</p>
+        </div>
+
+        <div class="course-box" data-id="course-lutsk">
+            <div class="course-header">
+                <h2>Луцьк</h2>
+                <button class="like-btn" onclick="toggleLike('course-lutsk', 'Луцьк', 'Курс по ораторському мистецтву', 'Субота о 15:00 • просп. Молоді, 15')">❤</button>
+            </div>
+            <p>Курс по ораторському мистецтву</p>
+            <span class="course-details">Субота о 15:00 • просп. Молоді, 15</span>
+        </div>
+
+        <div class="course-box" data-id="course-rivne">
+            <div class="course-header">
+                <h2>Рівне</h2>
+                <button class="like-btn" onclick="toggleLike('course-rivne', 'Рівне', 'Майстер-клас із пластики тіла та сценічного руху', 'Субота о 17:00 • вул. Соборна, 12')">❤</button>
+            </div>
+            <p>Майстер-клас із пластики тіла та сценічного руху</p>
+            <span class="course-details">Субота о 17:00 • вул. Соборна, 12</span>
+        </div>
+
+        <div class="course-box" data-id="course-lviv">
+            <div class="course-header">
+                <h2>Львів</h2>
+                <button class="like-btn" onclick="toggleLike('course-lviv', 'Львів', 'Інтенсив з акторської майстерності: робота з текстом', 'Неділя о 14:00 • вул. Лесі Українки, 5')">❤</button>
+            </div>
+            <p>Інтенсив з акторської майстерності: робота з текстом</p>
+            <span class="course-details">Неділя о 14:00 • вул. Лесі Українки, 5</span>
+        </div>
+
+        <a href="index.html" class="back-btn">← Back</a>
+
+    </section>
+
+    <script>
+      
+        function toggleLike(id, city, title, details) {
+            let favoriteCourses = JSON.parse(localStorage.getItem('favoriteCourses')) || [];
+            
+            
+            const index = favoriteCourses.findIndex(course => course.id === id);
+            
+            if (index > -1) {
+               
+                favoriteCourses.splice(index, 1);
+                document.querySelector(`[data-id="${id}"] .like-btn`).classList.remove('liked');
+            } else {
+               
+                favoriteCourses.push({ id, city, title, details });
+                document.querySelector(`[data-id="${id}"] .like-btn`).classList.add('liked');
+            }
+            
+           
+            localStorage.setItem('favoriteCourses', JSON.stringify(favoriteCourses));
+        }
+
+    
+        document.addEventListener("DOMContentLoaded", () => {
+            const favoriteCourses = JSON.parse(localStorage.getItem('favoriteCourses')) || [];
+            favoriteCourses.forEach(course => {
+                const box = document.querySelector(`[data-id="${course.id}"]`);
+                if (box) {
+                    box.querySelector('.like-btn').classList.add('liked');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
